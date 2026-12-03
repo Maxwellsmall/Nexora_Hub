@@ -1,7 +1,47 @@
-import { FolderCheck, Play, Plus } from 'lucide-react'
+import { ArrowUp, FolderCheck, Play, Plus } from 'lucide-react'
 import React from 'react'
+import OverViewProps from '../../../components/OverViewProps'
 
 const Overview = () => {
+const data = [
+  {
+    headText: "Total Project",
+    icon: <ArrowUp size={16}/>,
+    number: "3",
+    footerText: " 1 Completed",
+  },
+  {
+    headText: "Active Project",
+    icon: <ArrowUp size={16}/>,
+    number: "4",
+    footerText: "In active delivery",
+  },
+  {
+    headText: "Completed Tas..",
+    icon: <ArrowUp size={16}/>,
+    number: "2",
+    footerText: "or 10 total tasks",
+  },
+  {
+    headText: "Pending Task",
+    icon: <ArrowUp size={16}/>,
+    number: "8",
+    footerText: "Across Sprint Col..",
+  },
+  {
+    headText: "Total Tracked",
+    icon: <ArrowUp size={16}/>,
+    number: "17.4h",
+    footerText: "2h 45m logged tod..",
+  },
+  {
+    headText: "Compensation Rate",
+    icon: <ArrowUp size={16}/>,
+    number: "20%",
+    footerText: "Goal 6h / day",
+  },
+]
+
   return (
     <>
     <div className="bg-slate-900 p-6 my-8 rounded-lg shadow-current w-full">
@@ -28,6 +68,21 @@ const Overview = () => {
           </button>
        </div>
        </div>
+    </div>
+
+    <div className='grid grid-cols-6'>
+      {data.map((item, id) => (
+        <div key={id}>
+          <OverViewProps
+            headText={item.headText}
+            number={item.number}
+            footerText={item.footerText}
+            icon={item.icon}
+          />
+        </div>
+      ))
+
+      }
     </div>
     </>
   )
