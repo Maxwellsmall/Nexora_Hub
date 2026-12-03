@@ -1,8 +1,16 @@
 import React from 'react'
+import { Route, Routes } from 'react-router-dom'
 
 const Allscreen = () => {
   return (
-    <div>Allscreen</div>
+    <>
+    <Routes>
+    <Route>
+      <Route path='' element={}/>
+    </Route>
+
+    </Routes>
+    </>
   )
 }
 
