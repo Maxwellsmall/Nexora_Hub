@@ -1,3 +1,4 @@
+import Allscreen from "./routes/Allscreen"
 import Layout from "./staticLayout/Layout"
 
 function App() {
@@ -5,7 +6,7 @@ function App() {
 
   return (
     <>
-   <Layout/>
+   <Allscreen/>
     </>
   )
 }
