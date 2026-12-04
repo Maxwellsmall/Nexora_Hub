@@ -1,7 +1,26 @@
-import { ChevronDown, Plus, Search, LayoutDashboard, Grid } from 'lucide-react'
+import { ChevronDown, Plus, Search, LayoutDashboard, Grid, Plane } from 'lucide-react'
 import React from 'react'
+import ProjectsCard from '../../../components/ProjectsCard'
+
+
 
 const MyProject = () => {
+
+    const cardData = [
+        {
+                image: "",
+                imageRText: "hn",
+                imageLText: "gggg",
+                title: "hh",
+                icon: <Plane/>,
+                paragraphs: "bhh",
+                progressbar: 12,
+                percent: "jj",
+                footerLText: "gg",
+                footerRText: "hhh",
+        }
+    ]
+
   return (
     <>
     <div className='flex w-full items-center justify-between my-8'>
@@ -40,8 +59,25 @@ const MyProject = () => {
         <Grid className='text-white cursor-pointer'/>
     </div>
     </div>
-    </>
+
+    {cardData.map((item, id) => (
+        <div key={id}>
+            <ProjectsCard
+                image={item.image} 
+                imageRText={item.imageRText}
+                imageLText={item.imageLText}
+                title={item.title}
+                icon={item.icon}
+                paragraphs={item.paragraphs}
+                progressbar={item.progressbar}
+                percent={item.percent}
+                footerLText={item.footerLText}
+                footerRText={item.footerRText}
+            />
+        </div>
+    ))}
   )
+    </>
 }
 
 export default MyProject
