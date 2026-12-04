@@ -2,6 +2,7 @@ import React from 'react'
 import { Route, Routes } from 'react-router-dom'
 import Overview from '../ui/features/dashboard/Overview'
 import Layout from '../staticLayout/Layout'
+import MyProject from '../ui/features/projects/MyProject'
 
 const Allscreen = () => {
   return (
@@ -9,6 +10,7 @@ const Allscreen = () => {
     <Routes>
     <Route path="/" element={<Layout/>}>
       <Route index element={<Overview/>}/>
+      <Route path='myproject' element={<MyProject/>}/>
     </Route>
 
     </Routes>
