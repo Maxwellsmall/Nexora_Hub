@@ -14,11 +14,35 @@ const MyProject = () => {
                 title: "hh",
                 icon: <Plane/>,
                 paragraphs: "bhh",
-                progressbar: 12,
+                progressbar: 20,
                 percent: "jj",
                 footerLText: "gg",
                 footerRText: "hhh",
-        }
+        },
+        {
+                image: "",
+                imageRText: "hn",
+                imageLText: "gggg",
+                title: "hh",
+                icon: <Plane/>,
+                paragraphs: "bhh",
+                progressbar: 20,
+                percent: "jj",
+                footerLText: "gg",
+                footerRText: "hhh",
+        },
+        {
+                image: "",
+                imageRText: "hn",
+                imageLText: "gggg",
+                title: "hh",
+                icon: <Plane/>,
+                paragraphs: "bhh",
+                progressbar: 20,
+                percent: "jj",
+                footerLText: "gg",
+                footerRText: "hhh",
+        },
     ]
 
   return (
@@ -60,7 +84,8 @@ const MyProject = () => {
     </div>
     </div>
 
-    {cardData.map((item, id) => (
+    <div className="my-5 grid grid-cols-3">
+        {cardData.map((item, id) => (
         <div key={id}>
             <ProjectsCard
                 image={item.image} 
@@ -76,8 +101,9 @@ const MyProject = () => {
             />
         </div>
     ))}
-  )
+    </div>
     </>
+  )
 }
 
 export default MyProject
