@@ -14,33 +14,69 @@ const MyProject = () => {
                 title: "Vanguage Edge Compute Mesh",
                 icon: <Ellipsis/>,
                 paragraphs: "Low-latency regional worker routing engine with deterministic failover, request",
-                progressbar: 20,
+                progressbar: 72,
                 footerLText: "urgent - 1/3 tasks",
                 footerRText: "Due Dec 12 2026",
         },
         {
                 image: "/image3.png",
                 imageRText: "Active",
-                imageLText: "Engineering",
-                title: "Vanguage Edge Compute Mesh",
+                imageLText: "Design System",
+                title: "Prism Design Sytem v3",
                 icon: <Ellipsis/>,
-                paragraphs: "Low-latency regional worker routing engine with deterministic failover, request",
-                progressbar: 20,
+                paragraphs: "Unified dark-first React primitive library, accessible command palette, and",
+                progressbar: 64,
                 footerLText: "urgent - 1/3 tasks",
                 footerRText: "Due Dec 12 2026",
         },
         {
                 image: "/image4.png",
                 imageRText: "Active",
-                imageLText: "Engineering",
-                title: "Vanguage Edge Compute Mesh",
+                imageLText: "Client Delivery",
+                title: "Meridian Treasury Portal",
                 icon: <Ellipsis/>,
-                paragraphs: "Low-latency regional worker routing engine with deterministic failover, request",
+                paragraphs: "Client engagement delivering real-time multi-currency cashflow projections,",
+                progressbar: 85,
+                footerLText: "urgent - 1/3 tasks",
+                footerRText: "Due Dec 12 2026",
+        },
+        
+        
+            {
+                image: "/image3.png",
+                imageRText: "Planning",
+                imageLText: "Research",
+                title: "Semantic Codebase Indexer",
+                icon: <Ellipsis/>,
+                paragraphs: "Research spike exploring AST chunking strategies and incremental symbol",
                 progressbar: 20,
                 footerLText: "urgent - 1/3 tasks",
                 footerRText: "Due Dec 12 2026",
         },
         
+            {
+                image: "/image5.png",
+                imageRText: "Active",
+                imageLText: "Open Source",
+                title: "NexCLI Local Dev Runner",
+                icon: <Ellipsis/>,
+                paragraphs: "Open-source TypeScript CLI orchestrating monorepo task graphs, incremental builds,",
+                progressbar: 48,
+                footerLText: "urgent - 1/3 tasks",
+                footerRText: "Due Dec 12 2026",
+        },
+        
+            {
+                image: "/image4.png",
+                imageRText: "Completed",
+                imageLText: "Devop",
+                title: "Hermetic Build Pipeline Migration",
+                icon: <Ellipsis/>,
+                paragraphs: "Standardized ephemeral build runners with deterministic container caching and automated security SBOM checks.",
+                progressbar: 100,
+                footerLText: "urgent - 1/3 tasks",
+                footerRText: "Due Dec 12 2026",
+        },
     ]
 
   return (
@@ -82,7 +118,7 @@ const MyProject = () => {
     </div>
     </div>
 
-    <div className="my-5 grid grid-cols-3">
+    <div className="my-5 grid grid-cols-3 gap-5">
         {cardData.map((item, id) => (
         <div key={id} className=''>
             <ProjectsCard
