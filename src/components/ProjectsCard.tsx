@@ -8,28 +8,29 @@ interface PropsCard{
     icon: React.ReactNode
     paragraphs:string
     progressbar:number
-    percent: string
     footerLText:string
     footerRText:string
 
 }
 
 
-const ProjectsCard: React.FC<PropsCard> = ({image,imageRText,imageLText,title,icon,paragraphs,progressbar,percent,footerLText,footerRText
+const ProjectsCard: React.FC<PropsCard> = ({image,imageRText,imageLText,title,icon,paragraphs,progressbar,footerLText,footerRText
 }: PropsCard) => {
 
     const safeProgress = Math.min(100, Math.max(0, progressbar))
 
   return (
-    <div className='rounded-md w-[300px] py-3 px-2 border border-slate-500'>
-        <div className=''>
-
+    <div className='rounded-[10px] w-[350px] border border-slate-500'>
+        <div className='flex items-baseline-last px-2 justify-between' style={{backgroundImage: `url(${image})`, backgroundSize: 'cover', backgroundPosition: 'center', height: '150px', width: '100%',}}>
+            <span className="text-white">{imageLText}</span>
+            <span className="text-green-500">{imageRText}</span>
         </div>
-        <div>
-            <h1>{title}</h1>
-            <span className="">{icon}</span>
+      <div className='px-2  py-3'>
+          <div className='flex items-center justify-between'>
+            <h1 className="text-white font-bold">{title}</h1>
+            <span className="text-slate-400">{icon}</span>
         </div>
-        <p>{paragraphs}</p>
+        <p className="text-white">{paragraphs}</p>
         <div className='flex items-center justify-between mb-2'>
         <span className="text-sm text-slate-400">
             Progress
@@ -44,6 +45,13 @@ const ProjectsCard: React.FC<PropsCard> = ({image,imageRText,imageLText,title,ic
             <div className="h-full bg-purple-600 rounded-full transition-all duration-500"
           style={{ width: `${safeProgress}%` }}/>
         </div>
+
+        <div className="flex items-center justify-between">
+            <span className='text-slate-400 text-[14px]'>{footerLText}</span>
+            <span className='text-slate-400 text-[14px]'>{footerRText}</span>
+
+        </div>
+      </div>
 
     </div>
   )

@@ -1,4 +1,4 @@
-import { ChevronDown, Plus, Search, LayoutDashboard, Grid, Plane } from 'lucide-react'
+import { ChevronDown, Plus, Search, LayoutDashboard, Grid, Plane, Ellipsis } from 'lucide-react'
 import React from 'react'
 import ProjectsCard from '../../../components/ProjectsCard'
 
@@ -8,41 +8,39 @@ const MyProject = () => {
 
     const cardData = [
         {
-                image: "",
-                imageRText: "hn",
-                imageLText: "gggg",
-                title: "hh",
-                icon: <Plane/>,
-                paragraphs: "bhh",
+                image: "/image1.png",
+                imageRText: "Active",
+                imageLText: "Engineering",
+                title: "Vanguage Edge Compute Mesh",
+                icon: <Ellipsis/>,
+                paragraphs: "Low-latency regional worker routing engine with deterministic failover, request",
                 progressbar: 20,
-                percent: "jj",
-                footerLText: "gg",
-                footerRText: "hhh",
+                footerLText: "urgent - 1/3 tasks",
+                footerRText: "Due Dec 12 2026",
         },
         {
-                image: "",
-                imageRText: "hn",
-                imageLText: "gggg",
-                title: "hh",
-                icon: <Plane/>,
-                paragraphs: "bhh",
+                image: "/image3.png",
+                imageRText: "Active",
+                imageLText: "Engineering",
+                title: "Vanguage Edge Compute Mesh",
+                icon: <Ellipsis/>,
+                paragraphs: "Low-latency regional worker routing engine with deterministic failover, request",
                 progressbar: 20,
-                percent: "jj",
-                footerLText: "gg",
-                footerRText: "hhh",
+                footerLText: "urgent - 1/3 tasks",
+                footerRText: "Due Dec 12 2026",
         },
         {
-                image: "",
-                imageRText: "hn",
-                imageLText: "gggg",
-                title: "hh",
-                icon: <Plane/>,
-                paragraphs: "bhh",
+                image: "/image4.png",
+                imageRText: "Active",
+                imageLText: "Engineering",
+                title: "Vanguage Edge Compute Mesh",
+                icon: <Ellipsis/>,
+                paragraphs: "Low-latency regional worker routing engine with deterministic failover, request",
                 progressbar: 20,
-                percent: "jj",
-                footerLText: "gg",
-                footerRText: "hhh",
+                footerLText: "urgent - 1/3 tasks",
+                footerRText: "Due Dec 12 2026",
         },
+        
     ]
 
   return (
@@ -86,7 +84,7 @@ const MyProject = () => {
 
     <div className="my-5 grid grid-cols-3">
         {cardData.map((item, id) => (
-        <div key={id}>
+        <div key={id} className=''>
             <ProjectsCard
                 image={item.image} 
                 imageRText={item.imageRText}
@@ -95,7 +93,6 @@ const MyProject = () => {
                 icon={item.icon}
                 paragraphs={item.paragraphs}
                 progressbar={item.progressbar}
-                percent={item.percent}
                 footerLText={item.footerLText}
                 footerRText={item.footerRText}
             />
