@@ -69,9 +69,7 @@ const ProjectsCard: React.FC<PropsCard> = ({
 
                 <div className="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
                     <div
-                        className={`h-full bg-purple-600 rounded-full transition-all duration-500 ${
-                            active ? ""
-                        }`}
+                        className={`h-full bg-purple-600 rounded-full transition-all duration-500`}
                         style={{ width: `${safeProgress}%` }}
                     />
                 </div>
