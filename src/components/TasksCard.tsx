@@ -6,7 +6,7 @@ interface TasksCardProps {
     innertitle:string
     icons: React.ReactNode
     colorIndicators: string
-    paragrapgh:string
+    paragraph:string
     bodyText:string
     footerLText:string
     footerRText:string
@@ -17,7 +17,7 @@ const TasksCard: React.FC<TasksCardProps> = ({
     innertitle,
     icons,
     colorIndicators,
-    paragrapgh,
+    paragraph,
     bodyText,
     footerLText,
     footerRText
@@ -34,7 +34,7 @@ const TasksCard: React.FC<TasksCardProps> = ({
     <div className='w-full px-3 flex flex-col py-3 rounded-lg gap-2 justify-center'>
         <div className='flex justify-between items-center'>
             <div className='flex items-center gap-2'>
-                <span className='roonded-full py-1 px-1 bg-red-500'>{colorIndicators}</span>
+                <span className='roonded-full py-1 px-1'>{colorIndicators}</span>
                 <h4 className='text-slate-700'>{innertitle}</h4>
             </div>
 
@@ -45,7 +45,7 @@ const TasksCard: React.FC<TasksCardProps> = ({
         </div>
 
         <div className='flex flex-col'>
-            <h2 className="text-white">{paragrapgh}</h2>
+            <h2 className="text-white">{paragraph}</h2>
             <p className="text-slate-700">{bodyText}</p>
         </div>
 
