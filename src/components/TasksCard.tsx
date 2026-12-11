@@ -1,19 +1,19 @@
-import React from 'react'
 
+import React from 'react'
 
 interface TasksCardProps {
     title: string
-    innertitle:string
+    innertitle: string
     icons: React.ReactNode
     colorIndicators: string
-    paragraph:string
-    bodyText:string
-    footerLText:string
-    footerRText:string
+    paragraph: string
+    bodyText: string
+    footerLText: string
+    footerRText: string
 }
 
 const TasksCard: React.FC<TasksCardProps> = ({
-    title, 
+    title,
     innertitle,
     icons,
     colorIndicators,
@@ -23,40 +23,66 @@ const TasksCard: React.FC<TasksCardProps> = ({
     footerRText
 }) => {
 
-  return (
-    <>
-    <div className='w-[300px] px-3 flex flex-col py-3 rounded-lg gap-2 justify-center'>
-    <div className='w-full flex justofy-between items-center'>
-    <h3 className='text-white'>{title}</h3>
-    <span className='text-slate-800'>{icons}</span>
-    </div>
+    const priorityColor =
+        footerLText === "Urgent" ? "text-red-400" :
+        footerLText === "High" ? "text-orange-400" :
+        footerLText === "Medium" ? "text-purple-400" :
+        footerLText === "Low" ? "text-blue-400" :
+        "text-slate-400"
 
-    <div className='w-full px-3 flex flex-col py-3 rounded-lg gap-2 justify-center'>
-        <div className='flex justify-between items-center'>
-            <div className='flex items-center gap-2'>
-                <span className='roonded-full py-1 px-1'>{colorIndicators}</span>
-                <h4 className='text-slate-700'>{innertitle}</h4>
+    return (
+        <div className="w-full bg-[#1c1c28] border border-slate-700/70 px-3 py-3 rounded-xl flex flex-col gap-3 hover:border-slate-500 transition-colors">
+
+            <div className="w-full flex justify-between items-center gap-2">
+
+                <div className="flex items-center gap-2 min-w-0">
+
+                    <span className={`w-2 h-2 rounded-sm shrink-0 ${colorIndicators}`} />
+
+                    <h3 className="text-slate-400 text-[11px] truncate">
+                        {title}
+                    </h3>
+
+                </div>
+
+                <span className="text-slate-500 shrink-0 cursor-pointer">
+                    {icons}
+                </span>
+
             </div>
 
-            <div className='flex items-center gap-2'>
-                <span className='text-slate-700'>{icons}</span>
-                <span className='text-slate-700'>{icons}</span>
+
+            <h4 className="text-white text-[14px] font-medium leading-5">
+                {innertitle}
+            </h4>
+
+
+            <div className="flex items-center">
+                <p className="text-slate-500 text-[11px]">
+                    {paragraph}
+                </p>
             </div>
-        </div>
 
-        <div className='flex flex-col'>
-            <h2 className="text-white">{paragraph}</h2>
-            <p className="text-slate-700">{bodyText}</p>
-        </div>
 
-        <div className='flex items-center justify-between'>
-            <p className="text-white">{footerLText}</p>
-            <p className="text-slate-700">{footerRText}</p>
+            <p className="text-slate-400 text-[12px] leading-5">
+                {bodyText}
+            </p>
+
+
+            <div className="border-t border-slate-700/70 pt-3 flex items-center justify-between gap-2">
+
+                <p className={`text-[12px] font-medium ${priorityColor}`}>
+                    {footerLText}
+                </p>
+
+                <p className="text-slate-400 text-[11px]">
+                    {footerRText}
+                </p>
+
+            </div>
+
         </div>
-    </div>
-    </div>
-    </>
-  )
+    )
 }
 
 export default TasksCard
