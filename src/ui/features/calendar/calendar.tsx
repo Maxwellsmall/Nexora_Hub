@@ -220,7 +220,7 @@ const [isModalOpen, setIsModalOpen] = useState(false)
     setIsModalOpen(false)
   }
 
-  const upComingEvents = [...events]
+  const upcomingEvents = [...events]
   .filter((event) => 
   parseISO(event.date) >= startOfDay(new Date())
 )
@@ -245,6 +245,7 @@ const eventColors: Record<string, string> = {
 
   return (
     <>
+    <div className='text-white pb-8'>
         <div className="flex w-full items-center justify-between my-8">
         
                 <div>
@@ -271,10 +272,11 @@ const eventColors: Record<string, string> = {
               </div>
                <div  className="flex flex-wrap items-center justify-between gap-4 bg-slate-900 border border-slate-800 rounded-xl p-4 mb-6">
                       <div className='flex items-center gap-2 '>
-                        <button 
-                        onClick={handlePrevious}
-                        className='p-2 rounded-md border border-slate-700 hover:bg-slate-800'>
-                          <ChevronLeft size={10}/>
+                       <button
+                           onClick={handlePrevious}
+                           className="p-2 rounded-md border border-slate-700 hover:bg-slate-800"
+                         >
+                           <ChevronLeft size={18} />
                         </button>
 
                         <button
@@ -301,11 +303,383 @@ const eventColors: Record<string, string> = {
                           }
                         </h2>
 
+                      </div>
+
+                      <div className="flex items-center bg-slate-800 p-1 rounded-lg">
+                        {(["Month", "Week", "Day"] as const).map((view) => (
+                          
+                          <button
+                          key={view}
+                          onClick={() => setCalendarView(view)}
+                          className={`px-4 py-2 rounded-md text-sm transition-colors ${
+                            calendarView === view
+                            ? "bg-purple-600 text-white"
+                            : "text-slate-400 hover:text-white"
+                          }`}
+                          >
+                            {view}
+                          </button>
+                        ))
+
+                        }
 
                       </div>
+
+
+                </div>
+
+              
+
+                    <div className="grid grid-cols-1 xl:grid-cols-[2fr_1fr] gap-5">
+                    
+                            {/* CALENDAR GRID */}
+                    
+                            <div className="border border-slate-800 bg-slate-900 rounded-xl overflow-hidden">
+                    
+                              {/* WEEKDAY HEADINGS */}
+                    
+                              <div
+                                className="grid border-b border-slate-800"
+                                style={{
+                                  gridTemplateColumns: `repeat(${calendarView === "Day" ? 1 : 7}, minmax(0, 1fr))`
+                                }}
+                              >
+                    
+                                {calendarView === "Day" ? (
+                                  <div className="p-4 text-center text-sm text-slate-400">
+                                    {format(selectedDate, "EEEE")}
+                                  </div>
+                                ) : (
+                                  weekdays.map((day) => (
+                                    <div
+                                      key={day}
+                                      className="p-3 text-center text-xs text-slate-400"
+                                    >
+                                      {day}
+                                    </div>
+                                  ))
+                                )}
+                    
+                              </div>
+                    
+                    
+                              {/* CALENDAR DATES */}
+                    
+                              <div
+                                className="grid"
+                                style={{
+                                  gridTemplateColumns: `repeat(${calendarView === "Day" ? 1 : 7}, minmax(0, 1fr))`
+                                }}
+                              >
+                    
+                                {calendarDates.map((date) => {
+                    
+                                  const dayEvents = getDayEvents(date);
+                    
+                                  const isSelected = isSameDay(date, selectedDate);
+                    
+                                  const isCurrentMonth = isSameMonth(
+                                    date,
+                                    currentDate
+                                  );
+                    
+                                  return (
+                    
+                                    <div
+                                      key={date.toISOString()}
+                                      onClick={() => handleDateSelect(date)}
+                                      className={`min-h-[130px] p-2 border-r border-b border-slate-800 cursor-pointer hover:bg-slate-800/60 transition-colors ${
+                                        isSelected ? "bg-purple-500/10" : ""
+                                      } ${
+                                        calendarView === "Day" ? "min-h-[300px]" : ""
+                                      }`}
+                                    >
+                    
+                                      {/* DATE NUMBER */}
+                    
+                                      <div className="flex items-center justify-between mb-2">
+                    
+                                        <span
+                                          className={`text-sm rounded-md px-2 py-1 ${
+                                            isToday(date)
+                                              ? "bg-purple-600 text-white"
+                                              : isCurrentMonth
+                                              ? "text-white"
+                                              : "text-slate-600"
+                                          }`}
+                                        >
+                                          {format(date, "d")}
+                                        </span>
+                    
+                                        {dayEvents.length > 0 && (
+                                          <span className="text-xs text-slate-500">
+                                            {dayEvents.length} due
+                                          </span>
+                                        )}
+                    
+                                      </div>
+                    
+                    
+                                      {/* EVENT INDICATORS */}
+                    
+                                      <div className="flex flex-col gap-1">
+                    
+                                        {dayEvents.slice(0, 3).map((event) => (
+                    
+                                          <div
+                                            key={event.id}
+                                            className={`border rounded px-1.5 py-1 text-[10px] truncate ${
+                                              eventColors[event.color]
+                                            }`}
+                                          >
+                                            {event.time} {event.title}
+                                          </div>
+                    
+                                        ))}
+                    
+                                        {dayEvents.length > 3 && (
+                                          <span className="text-[10px] text-slate-400">
+                                            +{dayEvents.length - 3} more
+                                          </span>
+                                        )}
+                    
+                                      </div>
+                    
+                                    </div>
+                    
+                                  );
+                    
+                                })}
+                    
+                              </div>
+                    
+                            </div>
+                    
+                    
+                            {/* RIGHT SIDEBAR */}
+                    
+                            <div className="flex flex-col gap-5">
+                    
+                              {/* DAILY AGENDA */}
+                    
+                              <div className="bg-slate-900 border border-slate-800 rounded-xl p-5">
+                    
+                                <div className="flex justify-between items-center mb-5">
+                    
+                                  <div>
+                                    <h3 className="font-semibold">
+                                      {format(selectedDate, "EEEE, MMM d")}
+                                    </h3>
+                    
+                                    <p className="text-xs text-slate-400 mt-1">
+                                      Daily agenda & deadlines
+                                    </p>
+                                  </div>
+                    
+                                  <button
+                                    onClick={() => {
+                                      setEventDate(format(selectedDate, "yyyy-MM-dd"));
+                                      setIsModalOpen(true);
+                                    }}
+                                    className="flex items-center gap-1 px-3 py-2 border border-slate-700 rounded-lg text-sm hover:bg-slate-800"
+                                  >
+                                    <Plus size={15} />
+                                    Add
+                                  </button>
+                    
+                                </div>
+                    
+                    
+                                {getDayEvents(selectedDate).length === 0 ? (
+                    
+                                  <p className="text-sm text-slate-500">
+                                    No events scheduled for this day.
+                                  </p>
+                    
+                                ) : (
+                    
+                                  getDayEvents(selectedDate).map((event) => (
+                    
+                                    <div
+                                      key={event.id}
+                                      className="flex items-start gap-3 p-3 border border-slate-800 rounded-lg mb-2"
+                                    >
+                    
+                                      <CalendarDays
+                                        size={17}
+                                        className="text-purple-400 mt-1"
+                                      />
+                    
+                                      <div className="min-w-0">
+                    
+                                        <p className="text-sm font-medium">
+                                          {event.title}
+                                        </p>
+                    
+                                        <p className="text-xs text-slate-400 mt-1">
+                                          {event.time} · {event.category}
+                                        </p>
+                    
+                                      </div>
+                    
+                                    </div>
+                    
+                                  ))
+                    
+                                )}
+                    
+                              </div>
+                    
+                    
+                              {/* UPCOMING DEADLINES */}
+                    
+                              <div className="bg-slate-900 border border-slate-800 rounded-xl p-5">
+                    
+                                <div className="flex items-center gap-2 mb-5">
+                    
+                                  <CheckCircle2
+                                    size={18}
+                                    className="text-purple-400"
+                                  />
+                    
+                                  <h3 className="font-semibold">
+                                    Upcoming Deadlines
+                                  </h3>
+                    
+                                </div>
+                    
+                    
+                                {upcomingEvents.length === 0 ? (
+                    
+                                  <p className="text-sm text-slate-500">
+                                    No upcoming events.
+                                  </p>
+                    
+                                ) : (
+                    
+                                  upcomingEvents.map((event) => (
+                    
+                                    <div
+                                      key={event.id}
+                                      className="flex justify-between gap-3 py-3 border-b border-slate-800 last:border-0"
+                                    >
+                    
+                                      <div className="min-w-0">
+                    
+                                        <p className="text-sm truncate">
+                                          {event.title}
+                                        </p>
+                    
+                                        <p className="text-xs text-slate-500 mt-1">
+                                          {event.category}
+                                        </p>
+                    
+                                      </div>
+                    
+                                      <span className="text-xs text-slate-400 whitespace-nowrap">
+                                        {format(parseISO(event.date), "MMM d")}
+                                      </span>
+                    
+                                    </div>
+                    
+                                  ))
+                    
+                                )}
+                    
+                              </div>
+                    
+                            </div>
+                    
+                          </div>
+
+                {isModalOpen && (
+    <div className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
+
+          <form
+            onSubmit={handleAddEvent}
+            className="bg-slate-900 border border-slate-700 rounded-xl p-6 w-full max-w-md"
+          >
+
+            <div className="flex justify-between items-center mb-6">
+
+              <h2 className="text-lg font-semibold">
+                Schedule New Event
+              </h2>
+
+              <button
+                type="button"
+                onClick={() => setIsModalOpen(false)}
+                className="text-slate-400 hover:text-white"
+              >
+                <X size={20} />
+              </button>
+
+            </div>
+
+
+            <div className="flex flex-col gap-4">
+
+              <div>
+                <label className="block text-sm mb-2">
+                  Event Title
+                </label>
+
+                <input
+                  required
+                  value={eventTitle}
+                  onChange={(e) => setEventTilte(e.target.value)}
+                  placeholder="Enter event title"
+                  className="w-full bg-slate-800 border border-slate-700 rounded-lg p-3 outline-none text-white"
+                />
+              </div>
+
+
+              <div>
+                <label className="block text-sm mb-2">
+                  Event Date
+                </label>
+
+                <input
+                  required
+                  type="date"
+                  value={eventDate}
+                  onChange={(e) => setEventDate(e.target.value)}
+                  className="w-full bg-slate-800 border border-slate-700 rounded-lg p-3 outline-none text-white"
+                />
+              </div>
+
+
+              <div>
+                <label className="block text-sm mb-2">
+                  Event Time
+                </label>
+
+                <input
+                  required
+                  type="time"
+                  value={eventTime}
+                  onChange={(e) => setEventTime(e.target.value)}
+                  className="w-full bg-slate-800 border border-slate-700 rounded-lg p-3 outline-none text-white"
+                />
+              </div>
+
+            </div>
+
+
+            <button
+              type="submit"
+              className="w-full bg-purple-600 hover:bg-purple-700 rounded-lg py-3 mt-6 text-sm font-medium"
+            >
+              Create Event
+            </button>
+
+          </form>
+
+        </div>
+                )}
+        </div>
+
    
-
-
 
     </>
   )
