@@ -193,6 +193,43 @@ const [isModalOpen, setIsModalOpen] = useState(false)
     setCurrentDate(date)
   }
 
+  const handleAddEvent = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+
+    if(!eventTitle.trim() || !eventDate) return;
+
+    const newEvent: CalendarEvent = {
+      id: Date.now(),
+      title: eventTitle,
+      date: eventDate,
+      time: eventTime,
+      category: "Meeting",
+      color: "purple"
+    }
+
+    setEvents((previousEvents) => [
+      ...previousEvents,
+      newEvent
+    ])
+
+    setSelectedDate(parseISO(eventDate))
+    setCurrentDate(parseISO(eventDate))
+
+    setEventTilte("")
+    setEventTime("9:00")
+    setIsModalOpen(false)
+  }
+
+  const upComingEvents = [...events]
+  .filter((event) => 
+  parseISO(event.date) >= startOfDay(new Date())
+)
+.sort((a, b) => {
+  const dateComparison = compareAsc(
+    parseISO(a.date),
+    
+  )
+})
 
 
   return (
