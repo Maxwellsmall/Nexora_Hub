@@ -227,9 +227,20 @@ const [isModalOpen, setIsModalOpen] = useState(false)
 .sort((a, b) => {
   const dateComparison = compareAsc(
     parseISO(a.date),
-    
+    parseISO(b.date)
   )
+
+  if (dateComparison !== 0) return dateComparison
+
+  return a.time.localeCompare(b.time)
 })
+
+const eventColors: Record<string, string> = {
+   purple: "bg-purple-500/15 text-purple-400 border-purple-500/40",
+    blue: "bg-blue-500/15 text-blue-400 border-blue-500/40",
+    green: "bg-green-500/15 text-green-400 border-green-500/40",
+    red: "bg-red-500/15 text-red-400 border-red-500/40"
+}
 
 
   return (
@@ -246,40 +257,53 @@ const [isModalOpen, setIsModalOpen] = useState(false)
                   </p>
                 </div>
         
-                <button className="flex gap-2 text-white rounded-lg text-[14px] items-center py-2 px-3 cursor-pointer bg-purple-600 hover:bg-purple-700 transition-colors">
-                  <Plus size={15} />
-                  Schedule Events
-                </button>
+                <button
+                         onClick={() => {
+                           setEventDate(format(selectedDate, "yyyy-MM-dd"));
+                           setIsModalOpen(true);
+                         }}
+                         className="flex items-center gap-2 bg-purple-600 hover:bg-purple-700 px-4 py-2 rounded-lg text-sm"
+                       >
+                         <Plus size={16} />
+                         Schedule Event
+                       </button>
         
               </div>
-               <div className='w-full bg-slate-900 rounded-md flex items-center justify-center gap-3 p-5'>
-    <div className='flex gap-2 items-center px-4 py-1.5 rounded-md border border-slate-500'>
-        <Search className="text-slate-500" size={17}/>
-        <input type="text" placeholder='Search project by name, scope or category' className='outline-0 w-[300px]'/>
-    </div>
-    <button className='flex gap-2 items-center cursor-pointer px-2 py-1.5 rounded-md border border-slate-500'>
-        <span className='text-white text-[14px]'>All Categories</span>
-        <ChevronDown className='text-white'/>
-    </button>
-    <button className='flex gap-2 items-center cursor-pointer px-2 py-1.5 rounded-md border border-slate-500'>
-        <span className='text-white text-[14px]'>Non-Archieved</span>
-        <ChevronDown className='text-white'/>
-    </button>
-    <button className='flex gap-2 items-center cursor-pointer px-2 py-1.5 rounded-md border border-slate-500'>
-        <span className='text-white text-[14px]'>Recently Upda...</span>
-        <ChevronDown className='text-white'/>
-    </button>
+               <div  className="flex flex-wrap items-center justify-between gap-4 bg-slate-900 border border-slate-800 rounded-xl p-4 mb-6">
+                      <div className='flex items-center gap-2 '>
+                        <button 
+                        onClick={handlePrevious}
+                        className='p-2 rounded-md border border-slate-700 hover:bg-slate-800'>
+                          <ChevronLeft size={10}/>
+                        </button>
 
-    <div className='flex gap-2 items-center px-2 py-1.5 rounded-md border border-slate-500'>
-        <LayoutDashboard className='text-white cursor-pointer'/>
-        <Grid className='text-white cursor-pointer'/>
-    </div>
-    </div>
-    {/* <div className='w-full items-center justify-between flex '>
-    <div>
+                        <button
+                        onClick={handleToday}
+                        className='px-4 py-2 text-sm border border-slate-700 rounded-md hover:bg-slate-800'
 
-    </div>
-    </div> */}
+                        >
+                          Today
+                        </button>
+
+                        <button
+                        onClick={handleNext}
+                         className='p-2 rounded-md border border-slate-700 hover:bg-slate-800'
+                        >
+                         <ChevronRight size={18} />
+                        </button>
+
+                        <h2 className='font-semibold ml-3'>
+                          {calendarView === "Month"
+                          ? format(currentDate, "MMMM yyyy")
+                          : calendarView === "Week"
+                           ? `${format(weekStart, "MMM d")} - ${format(weekEnd, "MMM d, yyyy")}`
+                          : format(selectedDate, "MMMM d, yyyy")
+                          }
+                        </h2>
+
+
+                      </div>
+   
 
 
 
