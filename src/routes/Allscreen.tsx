@@ -4,6 +4,7 @@ import Overview from '../ui/features/dashboard/Overview'
 import Layout from '../staticLayout/Layout'
 import MyProject from '../ui/features/projects/MyProject'
 import Tasks from "../ui/features/tasks/Tasks"
+import Calendar from "../ui/features/calendar/calendar"
 
 const Allscreen = () => {
   return (
@@ -13,6 +14,8 @@ const Allscreen = () => {
       <Route index element={<Overview/>}/>
       <Route path='myproject' element={<MyProject/>}/>
       <Route path='tasks' element={<Tasks/>}/>
+      <Route path='calendar' element={<Calendar/>}/>
+
     </Route>
 
     </Routes>
