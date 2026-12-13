@@ -1,29 +1,30 @@
 import React from 'react'
 import { ArrowUp, FolderCheck, Play, Plus } from 'lucide-react'
 import AnalyticsProps from "../../../components/analytics/Analytics"
+import DailyActivity from '../../../components/analytics/DailyActivity'
 
 
 const Analytics = () => {
 const data = [
   {
     headText: "Active Goals",
-    number: "3",
+    number: "13.8h",
   },
   {
     headText: "Average Progress",
-    number: "44%",
+    number: "2",
   },
   {
     headText: "Milestones Completed",
-    number: "5/12",
+    number: "20%",
   },
   {
     headText: "Goals Achieved",
-    number: "0",
+    number: "1",
   },
    {
     headText: "Goals Achieved",
-    number: "0",
+    number: "44%",
   },
   
 ]
@@ -59,6 +60,13 @@ const data = [
                     />
                 ))}
             </div>
+
+             <div className='grid grid-cols-1 lg:grid-cols-2 gap-5'>
+                  
+                  <DailyActivity/>
+                 
+            
+                </div>
     </>
   )
 }
