@@ -43,20 +43,22 @@ const data = [
             </div>
             </div>
 
-
-         <div className='grid grid-cols-6 gap-3'>
-      {data.map((item, id) => (
-        <div key={id}>
-          <AnalyticsProps
-            headText={item.headText}
-            number={item.number}
-            
-          />
-        </div>
-      ))
-
-      }
-    </div> 
+             <div
+                style={{
+                    display: "grid",
+                    gridTemplateColumns: "repeat(5, minmax(0, 1fr))",
+                    gap: "12px",
+                    width: "100%"
+                }}
+                >
+                {data.map((item, id) => (
+                    <AnalyticsProps
+                    key={id}
+                    headText={item.headText}
+                    number={item.number}
+                    />
+                ))}
+            </div>
     </>
   )
 }
