@@ -20,7 +20,7 @@ const navList = [
   { name: "My Projects", icon: FolderKanban, href: "/myproject" },
   { name: "Tasks", icon: ListTodo, href: "/tasks" },
   { name: "Calendar", icon: CalendarDays, href: "/calendar" },
-  { name: "Goals & Milestones", icon: Target, href: "/goals" },
+  { name: "Goals & Milestones", icon: Target, href: "/milestones" },
   { name: "Time Tracking", icon: Timer, href: "/time-tracking" },
   { name: "Notes & Documentation", icon: NotebookPen, href: "/notes" },
   { name: "Team Workspace", icon: Users, href: "/team" },
