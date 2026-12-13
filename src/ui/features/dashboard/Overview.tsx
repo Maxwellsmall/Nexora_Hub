@@ -1,6 +1,7 @@
 import { ArrowUp, FolderCheck, Play, Plus } from 'lucide-react'
 import React from 'react'
-import OverViewProps from '../../../components/OverViewProps'
+import OverViewProps from '../../../components/dashboard/OverViewProps'
+import WeeklyProductivity from '../../../components/dashboard/weeklyProductivity'
 
 const Overview = () => {
 const data = [
@@ -83,6 +84,12 @@ const data = [
       ))
 
       }
+    </div>
+
+    <div className='grid grid-cols-1 lg:grid-cols-2 gap-5'>
+      
+      <WeeklyProductivity/>
+
     </div>
     </>
   )
