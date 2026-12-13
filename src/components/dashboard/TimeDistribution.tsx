@@ -1,8 +1,8 @@
 
 
 import {
-  BarChart,
-  Bar,
+  PieChart,
+  Pie,
   XAxis,
   YAxis,
   CartesianGrid,
@@ -36,9 +36,8 @@ const TimeDistribution = () => {
 
         <ResponsiveContainer width="100%" height="100%">
 
-          <BarChart 
+          <PieChart 
           data={data}
-          layout="vertical"
           margin={{
             top: 5,
             right: 20,
@@ -80,15 +79,12 @@ const TimeDistribution = () => {
               }}
             />
 
-            <Bar
+            <Pie
                dataKey="progress"
               fill="#6366f1"
-              radius={[0, 6, 6, 0]}
-              barSize={30}
-              
             />
 
-          </BarChart>
+          </PieChart>
 
         </ResponsiveContainer>
 

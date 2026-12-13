@@ -4,7 +4,7 @@ import OverViewProps from '../../../components/dashboard/OverViewProps'
 import WeeklyProductivity from '../../../components/dashboard/WeeklyProductivity'
 import TaskDistribution from "../../../components/dashboard/TaskDistribution"
 import ProjectProgress from '../../../components/dashboard/ProjectProgress'
-
+import TimeDistribution from  "../../../components/dashboard/TimeDistribution"
 
 const Overview = () => {
 const data = [
@@ -94,6 +94,7 @@ const data = [
       <WeeklyProductivity/>
       <TaskDistribution/>
       <ProjectProgress/>
+      <TimeDistribution/>
 
     </div>
     </>
