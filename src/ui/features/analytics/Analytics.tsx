@@ -2,6 +2,7 @@ import React from 'react'
 import { ArrowUp, FolderCheck, Play, Plus } from 'lucide-react'
 import AnalyticsProps from "../../../components/analytics/Analytics"
 import DailyActivity from '../../../components/analytics/DailyActivity'
+import TaskCompleted from '../../../components/analytics/TasksCompleted'
 
 
 const Analytics = () => {
@@ -61,9 +62,10 @@ const data = [
                 ))}
             </div>
 
-             <div className='grid grid-cols-1 lg:grid-cols-2 gap-5'>
+             <div className='grid grid-cols-1 lg:grid-cols-2 gap-5 my-5'>
                   
                   <DailyActivity/>
+                  <TaskCompleted/>
                  
             
                 </div>
