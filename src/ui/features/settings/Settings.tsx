@@ -11,7 +11,7 @@ const Settings = () => {
 
 
     </div>
-    <div className='min-w-[500px] gap-3 items-center flex mt-7 bg-slate-600 rounded-md  px-4 py-4'>
+    <div className='w-[550px] gap-3 items-center justify-center flex mt-7 bg-slate-800 rounded-md  px-4 py-4'>
       <button className='cursor-pointer hover:text-white text-slate-400'>
         Profile
       </button>
@@ -27,6 +27,22 @@ const Settings = () => {
       <button className='cursor-pointer hover:text-white text-slate-400'>
        Data Management
       </button>
+    </div>
+
+    <div className='flex flex-col justify-center bg-slate-900 rounded-[12px] mt-7 px-5 py-5'>
+      <div className='flex items-center gap-2'>
+          <div className='py-7 px-7 rounded-full bg-red-500'></div>
+          <div className='flex flex-col justify-center'>
+            <h2 className="text-white font-bold text-[18px]">Maxwell Edunfunke</h2>
+            <p className='text-slate-400 text-[12px]'>
+              Principal Product Engineer
+            </p>
+
+          </div>
+      </div>
+      <form>
+
+      </form>
     </div>
     </>
   )
