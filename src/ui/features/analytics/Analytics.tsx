@@ -5,6 +5,7 @@ import DailyActivity from '../../../components/analytics/DailyActivity'
 import TaskCompleted from '../../../components/analytics/TasksCompleted'
 import MonthlyPerformance from "../../../components/analytics/MonthlyPerformance"
 import ProjectTimeDistribution from '../../../components/analytics/ProjectTimeDistribution'
+import TaskCompletion from '../../../components/analytics/TaskCompletion'
 
 
 const Analytics = () => {
@@ -71,6 +72,9 @@ const data = [
                   <MonthlyPerformance/>
                   <ProjectTimeDistribution/>
             
+                </div>
+                <div>
+                  <TaskCompletion/>
                 </div>
     </>
   )
