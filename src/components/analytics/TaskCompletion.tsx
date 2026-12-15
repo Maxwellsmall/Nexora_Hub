@@ -12,22 +12,22 @@ import {
 const data = [
   {
     levels: "Urgent",
-    completed: 2,
-    open: 2
+    completed: 1,
+    open: 1
   },
   {
     levels: "High",
-    completed: 2,
-    open: 1
+    completed: 1,
+    open: 2
   },
   {
     levels: "Medium",
-    completed: 2,
-    open: 1
+    completed: 0,
+    open: 4
   },
   {
     levels: "Low",
-    completed: 2,
+    completed: 0,
     open: 1
   },
 ]
