@@ -30,7 +30,7 @@ const Settings = () => {
     </div>
 
     <div className='flex flex-col justify-center bg-slate-900 rounded-[12px] mt-7 px-5 py-5'>
-      <div className='flex items-center gap-2'>
+      <div className='flex items-center gap-3'>
           <div className='py-7 px-7 rounded-full bg-red-500'></div>
           <div className='flex flex-col justify-center'>
             <h2 className="text-white font-bold text-[18px]">Maxwell Edunfunke</h2>
@@ -41,7 +41,33 @@ const Settings = () => {
           </div>
       </div>
       <form>
+          <div className='flex items-center my-4 gap-5'>
+                <div className="flex flex-col justify-center">
+              <label htmlFor="Fulltime" className='text-white text-[14px]'>Fulltime</label>
+              <input type="text" className="w-[400px] rounded-md outline-0 bg-slate-800/70 py-2 px-2" />
+            </div>
 
+            <div className="flex flex-col justify-center">
+              <label htmlFor="Role/Time" className='text-white text-[14px]'>Role/Time</label>
+              <input type="text" className="w-[400px] rounded-md outline-0 bg-slate-800/70 py-2 px-2" />
+            </div>
+
+          </div>
+
+          <div className='flex items-center my-4 gap-5'>
+                <div className="flex flex-col justify-center">
+              <label htmlFor="email" className='text-white text-[14px]'>Email Address</label>
+              <input type="email" className="w-[400px] rounded-md outline-0 bg-slate-800/70 py-2 px-2" />
+            </div>
+
+            <div className="flex flex-col justify-center">
+              <label htmlFor="timezone" className='text-white text-[14px]'>Timezone</label>
+              <input type="text" className="w-[400px] rounded-md outline-0 bg-slate-800/70 py-2 px-2" />
+            </div>
+
+          </div>
+               <label htmlFor="bio" className='text-white text-[14px]'>Bio</label>
+              <textarea type="text" className="w-[400px] rounded-md outline-0 bg-slate-800/70 py-2 px-2"></textArea>
       </form>
     </div>
     </>
