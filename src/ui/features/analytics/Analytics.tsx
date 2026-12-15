@@ -3,6 +3,8 @@ import { ArrowUp, FolderCheck, Play, Plus } from 'lucide-react'
 import AnalyticsProps from "../../../components/analytics/Analytics"
 import DailyActivity from '../../../components/analytics/DailyActivity'
 import TaskCompleted from '../../../components/analytics/TasksCompleted'
+import MonthlyPerformance from "../../../components/analytics/MonthlyPerformance"
+import ProjectTimeDistribution from '../../../components/analytics/ProjectTimeDistribution'
 
 
 const Analytics = () => {
@@ -66,7 +68,8 @@ const data = [
                   
                   <DailyActivity/>
                   <TaskCompleted/>
-                 
+                  <MonthlyPerformance/>
+                  <ProjectTimeDistribution/>
             
                 </div>
     </>
